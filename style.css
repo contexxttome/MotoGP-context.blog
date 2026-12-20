@@ -115,10 +115,10 @@ a:hover { color: var(--pink); }
 .right-area { display: flex; flex-direction: column; }
 
 .hero {
-  position: relative; min-height: 270px;
+  position: relative; min-height: 290px;
   background: linear-gradient(135deg, #23272e 0%, #111317 55%, #070809 100%);
   border-bottom: 2px solid var(--pink);
-  padding: 18px;
+  padding: 20px;
   display: flex; align-items: center; justify-content: space-between; gap: 15px;
   overflow: hidden;
 }
@@ -126,9 +126,9 @@ a:hover { color: var(--pink); }
   position: absolute; width: 240px; height: 240px; border-radius: 50%;
   border: 16px solid #8c95a1;
   box-shadow: inset 0 0 28px var(--pink), 0 0 25px rgba(255,0,84,0.7);
-  left: 25px; top: 12px; opacity: 0.7; pointer-events: none;
+  left: 25px; top: 14px; opacity: 0.7; pointer-events: none;
 }
-.hero-content { position: relative; z-index: 2; max-width: 56%; }
+.hero-content { position: relative; z-index: 2; max-width: 52%; margin-left: 150px; }
 .hero-title {
   font-size: 36px; font-weight: 900; font-style: italic; line-height: 1;
   text-transform: uppercase; color: #fff;
@@ -142,7 +142,7 @@ a:hover { color: var(--pink); }
 }
 .hero-content p { color: #cfd5de !important; }
 .hero-photo {
-  position: relative; z-index: 2; width: 175px; max-width: 38%;
+  position: relative; z-index: 2; width: 175px; max-width: 36%;
   border: 4px solid #9aa3af; border-radius: 10px;
   box-shadow: 0 0 18px rgba(255,0,84,0.65);
 }
@@ -160,90 +160,71 @@ a:hover { color: var(--pink); }
 }
 .footer a { color: var(--green); text-decoration: none; margin-left: 8px; }
 .footer-badges {
-  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
-  background: #050607; padding: 6px 10px; font-size: 9px;
+  display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+  background: #050607; padding: 8px 12px; font-size: 9px;
 }
 .badge {
   border: 1px solid var(--green); color: var(--green);
   padding: 4px 8px; background: #101408; text-transform: uppercase; font-weight: bold;
 }
 
-/* ===== ИНДИВИДУАЛЬНЫЕ СТИКЕРЫ ДЛЯ JPG-КАРТИНОК ===== */
-.pixel-img {
+/* ===== ПРОЗРАЧНЫЕ ПИКСЕЛЬ-СТИКЕРЫ ===== */
+.pixel-cut {
   image-rendering: pixelated;
-  display: block;
-  object-fit: cover;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
 }
 
-/* 1. Шина — круглый токен */
+/* 1. Шина слева вверху баннера */
 .sticker-tire {
   position: absolute;
-  left: 190px;
+  left: 34px;
   top: 22px;
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  border: 3px solid var(--green);
-  background: #d5d9dc;
-  box-shadow: 0 0 14px rgba(158,255,0,0.8), 3px 3px 0 #000;
+  width: 110px;
+  height: auto;
   z-index: 3;
-  transform: rotate(-12deg);
-  animation: pulseTire 2.4s infinite alternate;
-}
-@keyframes pulseTire {
-  from { box-shadow: 0 0 8px rgba(158,255,0,0.5), 3px 3px 0 #000; }
-  to   { box-shadow: 0 0 20px rgba(158,255,0,1), 3px 3px 0 #000; }
+  filter: drop-shadow(3px 3px 0 #000) drop-shadow(0 0 10px rgba(158,255,0,0.85));
+  transform: rotate(-8deg);
 }
 
-/* 2. Флаги — скошенный финишный бейдж */
+/* 2. Флаги справа вверху */
 .sticker-flags {
   position: absolute;
-  right: 12px;
-  top: 14px;
-  width: 96px;
-  height: 72px;
-  border: 3px solid var(--pink);
-  background: #ffffff;
-  clip-path: polygon(10% 0, 100% 0, 100% 85%, 90% 100%, 0 100%, 0 15%);
-  box-shadow: 0 0 14px rgba(255,0,84,0.8);
+  right: 18px;
+  top: 12px;
+  width: 130px;
+  height: auto;
   z-index: 3;
-  object-fit: contain;
+  filter: drop-shadow(3px 3px 0 #000) drop-shadow(0 0 10px rgba(255,0,84,0.85));
 }
 
-/* 3. Огненный гонщик — крупная наклейка внизу баннера */
+/* 3. Огненный гонщик слева внизу */
 .sticker-ghost {
   position: absolute;
-  left: 12px;
-  bottom: 6px;
-  width: 110px;
-  height: 82px;
-  border: 2px solid #ff8800;
-  border-radius: 12px 24px 12px 24px;
-  background: #d3d7da;
-  box-shadow: 0 0 14px rgba(255, 110, 0, 0.85), 3px 3px 0 #000;
-  z-index: 3;
-  object-fit: contain;
+  left: 10px;
+  bottom: 4px;
+  width: 135px;
+  height: auto;
+  z-index: 4;
+  filter: drop-shadow(3px 3px 0 #000) drop-shadow(0 0 14px rgba(255,130,0,0.9));
 }
 
-/* 4. Пиксельный мотоцикл — карточка в сайдбаре */
-.sticker-bike-box {
-  margin-top: 12px;
-  padding: 6px;
-  background: rgba(0, 0, 0, 0.55);
-  border: 2px solid var(--green);
-  border-radius: 8px;
-  box-shadow: 0 0 12px rgba(158,255,0,0.4);
+/* 4. Пиксельный мотоцикл в сайдбаре */
+.side-sticker-wrap {
+  margin-top: 14px;
   text-align: center;
+  padding: 6px 0;
 }
 .sticker-bike {
   width: 100%;
-  height: 85px;
-  border-radius: 6px;
-  border: 1px solid #000;
-  background: #ffffff;
-  object-fit: contain;
+  max-width: 175px;
+  height: auto;
+  margin: 0 auto;
+  filter: drop-shadow(2px 2px 0 #000) drop-shadow(0 0 10px rgba(158,255,0,0.75));
 }
-.sticker-bike-box span {
+.side-sticker-wrap span {
   display: block;
   margin-top: 4px;
   font-family: "Courier New", monospace;
@@ -251,26 +232,21 @@ a:hover { color: var(--pink); }
   color: var(--green);
 }
 
-/* 5. Лампа — круглая фара в футере */
+/* 5. Лампа/колесо в футере */
 .sticker-lamp {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 2px solid var(--pink);
-  background: #d5d9dc;
-  box-shadow: 0 0 12px rgba(255,0,84,0.9);
+  width: 56px;
+  height: auto;
   margin-left: auto;
-  object-fit: cover;
+  filter: drop-shadow(2px 2px 0 #000) drop-shadow(0 0 10px rgba(255,0,84,0.85));
 }
 
-/* Адаптация для планшета/телефона */
 @media (max-width: 800px) {
   .main-grid { grid-template-columns: 1fr; }
   .sidebar { border-right: none; border-bottom: 2px solid #3b414a; }
-  .hero { flex-direction: column; align-items: flex-start; padding-top: 92px; }
-  .hero-content { max-width: 100%; }
+  .hero { flex-direction: column; align-items: flex-start; padding-top: 115px; }
+  .hero-content { max-width: 100%; margin-left: 0; }
   .hero-photo { max-width: 70%; align-self: center; }
-  .sticker-tire { left: 12px; top: 10px; width: 64px; height: 64px; }
-  .sticker-flags { right: 10px; top: 10px; width: 84px; height: 62px; }
-  .sticker-ghost { left: 10px; bottom: 8px; width: 86px; height: 64px; }
-}
+  .sticker-tire { left: 14px; top: 12px; width: 78px; }
+  .sticker-flags { right: 10px; top: 12px; width: 96px; }
+  .sticker-ghost { left: 8px; bottom: 6px; width: 96px; }
+} 
