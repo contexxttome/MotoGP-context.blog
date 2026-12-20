@@ -60,9 +60,9 @@
       <a class="gloss-btn" href="#">Moto2 / Moto3</a>
 
       <!-- Пиксельный мотоцикл -->
-      <div class="sticker-bike-box">
-        <img class="pixel-img sticker-bike"
-             src="https://raw.githubusercontent.com/contexxttome/MotoGP-context.blog/main/images/IMG_20261220_211041_166.jpg"
+      <div class="side-sticker-wrap">
+        <img class="pixel-cut sticker-bike"
+             src="images/IMG_20261220_211041_166.jpg"
              alt="Пиксельный мотоцикл">
         <span>GP MACHINE // PIXEL</span>
       </div>
@@ -74,18 +74,18 @@
         <div class="hero-ring"></div>
 
         <!-- Шина -->
-        <img class="pixel-img sticker-tire"
-             src="https://raw.githubusercontent.com/contexxttome/MotoGP-context.blog/main/images/IMG_20261220_211041_168.jpg"
+        <img class="pixel-cut sticker-tire"
+             src="images/IMG_20261220_211041_168.jpg"
              alt="Шина">
 
         <!-- Флаги -->
-        <img class="pixel-img sticker-flags"
-             src="https://raw.githubusercontent.com/contexxttome/MotoGP-context.blog/main/images/IMG_20261220_211041_163.jpg"
+        <img class="pixel-cut sticker-flags"
+             src="images/IMG_20261220_211041_163.jpg"
              alt="Финишные флаги">
 
         <!-- Огненный гонщик -->
-        <img class="pixel-img sticker-ghost"
-             src="https://raw.githubusercontent.com/contexxttome/MotoGP-context.blog/main/images/IMG_20261220_211041_174.jpg"
+        <img class="pixel-cut sticker-ghost"
+             src="images/IMG_20261220_211041_174.jpg"
              alt="Огненный гонщик">
 
         <div class="hero-content">
@@ -97,7 +97,7 @@
         </div>
 
         <img class="hero-photo"
-             src="https://raw.githubusercontent.com/contexxttome/MotoGP-context.blog/main/images/8810a32db124dd3974a0bc0b547c6b2a.png"
+             src="images/8810a32db124dd3974a0bc0b547c6b2a.png"
              alt="Пилот MotoGP">
 
         <div class="hero-now">Now Reading</div>
@@ -120,13 +120,61 @@
     <span class="badge">MotoGP Blog</span>
     <span class="badge">No Ads</span>
 
-    <!-- Лампа -->
-    <img class="pixel-img sticker-lamp"
-         src="https://raw.githubusercontent.com/contexxttome/MotoGP-context.blog/main/images/39525c85f4dc46c9e749a805029cc40a.jpg"
+    <!-- Лампа / колесо -->
+    <img class="pixel-cut sticker-lamp"
+         src="images/39525c85f4dc46c9e749a805029cc40a.jpg"
          alt="Лампа">
   </div>
 
 </div>
+
+<!-- Автоматическое удаление фона у JPG и превращение в прозрачный PNG -->
+<script>
+document.querySelectorAll('img.pixel-cut').forEach(img => {
+  const process = () => {
+    const c = document.createElement('canvas');
+    const w = img.naturalWidth, h = img.naturalHeight;
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0);
+    const data = ctx.getImageData(0, 0, w, h);
+    const d = data.data;
+
+    // цвет фона берём из верхнего левого угла
+    const bgR = d[0], bgG = d[1], bgB = d[2];
+
+    const isBg = (r, g, b) =>
+      r > 165 && g > 165 && b > 165 &&
+      Math.abs(r - bgR) < 65 &&
+      Math.abs(g - bgG) < 65 &&
+      Math.abs(b - bgB) < 65;
+
+    const visited = new Uint8Array(w * h);
+    const stack = [];
+    for (let x = 0; x < w; x++) { stack.push(x, 0, x, h - 1); }
+    for (let y = 0; y < h; y++) { stack.push(0, y, w - 1, y); }
+
+    while (stack.length) {
+      const y = stack.pop();
+      const x = stack.pop();
+      if (x < 0 || y < 0 || x >= w || y >= h) continue;
+      const idx = y * w + x;
+      if (visited[idx]) continue;
+      const p = idx * 4;
+      if (isBg(d[p], d[p + 1], d[p + 2])) {
+        visited[idx] = 1;
+        d[p + 3] = 0;
+        stack.push(x + 1, y, x - 1, y, x, y + 1, x, y - 1);
+      }
+    }
+    ctx.putImageData(data, 0, 0);
+    img.src = c.toDataURL('image/png');
+  };
+
+  if (img.complete && img.naturalWidth) process();
+  else img.addEventListener('load', process);
+});
+</script>
 
 </body>
 </html>
