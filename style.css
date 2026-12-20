@@ -221,4 +221,288 @@ a:hover { color: var(--pink); }
   .hero-content { max-width: 100%; }
 .hero-photo { max-width: 75%; align-self: center; }
 }
+/* ===== ДОПОЛНИТЕЛЬНЫЕ ДЕТАЛИ / ТЕЛЕМЕТРИЯ ===== */
+
+/* Уголки-скобы и сканлайны */
+.site {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
+    linear-gradient(180deg, #111318 0%, #0a0b0e 100%);
+}
+
+/* Предупреждающая гоночная лента */
+.hazard-strip {
+  height: 8px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #9EFF00 0px, #9EFF00 10px,
+    #0a0b0e 10px, #0a0b0e 20px
+  );
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+
+/* Техно-бегущая строка */
+.ticker {
+  background: #08090b;
+  border-bottom: 1px solid #2c313a;
+  padding: 5px 12px;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  color: #9aa3af;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ticker span { color: #FF0054; font-weight: bold; }
+.ticker b { color: #9EFF00; }
+
+/* HUD-панель приборов */
+.hud-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  background: linear-gradient(180deg, #1b1e24 0%, #0f1115 100%);
+  border-bottom: 2px solid #2c313a;
+  padding: 10px 12px;
+  font-family: "Courier New", monospace;
+}
+.hud-cell {
+  background: #070809;
+  border: 1px solid #303640;
+  border-left: 3px solid #FF0054;
+  padding: 6px 8px;
+  position: relative;
+}
+.hud-cell.green { border-left-color: #9EFF00; }
+.hud-label {
+  font-size: 9px;
+  color: #7f8894;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.hud-value {
+  font-size: 18px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(255,0,84,0.7);
+  line-height: 1.2;
+}
+.hud-cell.green .hud-value {
+  color: #9EFF00;
+  text-shadow: 0 0 8px rgba(158,255,0,0.6);
+}
+.hud-unit { font-size: 10px; color: #9aa3af; margin-left: 2px; }
+
+/* Сегментная полоса RPM */
+.rpm-bar {
+  display: flex;
+  gap: 2px;
+  margin-top: 4px;
+  height: 6px;
+}
+.rpm-bar i {
+  flex: 1;
+  background: #1e2229;
+  display: block;
+}
+.rpm-bar i.on-g { background: #9EFF00; box-shadow: 0 0 5px #9EFF00; }
+.rpm-bar i.on-p { background: #FF0054; box-shadow: 0 0 5px #FF0054; }
+
+/* Декор уголков у баннера */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed rgba(158,255,0,0.22);
+  pointer-events: none;
+  z-index: 1;
+}
+.hero-tag {
+  display: inline-block;
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  color: #9EFF00;
+  border: 1px solid #9EFF00;
+  padding: 2px 6px;
+  margin-bottom: 8px;
+  background: rgba(0,0,0,0.55);
+}
+.rider-number {
+  position: absolute;
+  left: 14px;
+  bottom: 8px;
+  font-size: 44px;
+  font-weight: 900;
+  font-style: italic;
+  color: rgba(255, 0, 84, 0.25);
+  text-shadow: 0 0 12px rgba(255,0,84,0.5);
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-photo {
+  padding: 3px;
+  background: linear-gradient(135deg, #5b636e, #1d2025);
+}
+
+/* Дашборд с характеристиками */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  gap: 12px;
+  padding: 14px 12px 18px;
+  background: linear-gradient(180deg, #171a20 0%, #0d0f13 100%);
+  border-top: 2px solid #2c313a;
+}
+.dash-card {
+  background: linear-gradient(180deg, #1d2128 0%, #111419 100%);
+  border: 1px solid #353c47;
+  border-top: 2px solid #FF0054;
+  padding: 12px;
+  position: relative;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 4px 12px rgba(0,0,0,0.5);
+}
+.dash-card.green-top { border-top-color: #9EFF00; }
+.dash-title {
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  color: #9EFF00;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+  border-bottom: 1px dashed #353c47;
+  padding-bottom: 5px;
+}
+.dash-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: #fff;
+  font-style: italic;
+  text-transform: uppercase;
+}
+.dash-card p {
+  margin: 0 0 8px;
+  color: #b8c0cc;
+  font-size: 11px;
+}
+
+/* Полосы прогресса */
+.stat-row { margin-bottom: 7px; }
+.stat-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-family: "Courier New", monospace;
+  color: #cfd6e0;
+  margin-bottom: 2px;
+}
+.stat-head b { color: #9EFF00; }
+.stat-track {
+  height: 7px;
+  background: #090a0d;
+  border: 1px solid #303640;
+  overflow: hidden;
+}
+.stat-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF0054 0%, #ff5c8d 100%);
+  box-shadow: 0 0 8px rgba(255,0,84,0.8);
+}
+.stat-fill.green {
+  background: linear-gradient(90deg, #6ab300 0%, #9EFF00 100%);
+  box-shadow: 0 0 8px rgba(158,255,0,0.8);
+}
+
+/* Таблица спецификаций */
+.spec-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+.spec-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px solid #232830;
+  color: #9aa3af;
+}
+.spec-list li span { color: #fff; font-weight: bold; }
+.spec-list li span.g { color: #9EFF00; }
+.spec-list li span.p { color: #FF0054; }
+
+/* Сектора и наклон */
+.sector-box {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.sector {
+  flex: 1;
+  background: #090a0d;
+  border: 1px solid #2f3540;
+  padding: 5px;
+  text-align: center;
+  font-family: "Courier New", monospace;
+}
+.sector small { display: block; color: #7f8894; font-size: 8px; }
+.sector strong { color: #9EFF00; font-size: 12px; }
+.sector.purple strong { color: #FF0054; }
+
+/* Мини-виджеты в сайдбаре */
+.side-widget {
+  background: #0a0b0e;
+  border: 1px solid #343b46;
+  padding: 7px;
+  margin-top: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  color: #9aa3af;
+}
+.side-widget .sw-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  color: #FF0054;
+  font-weight: bold;
+}
+.side-widget b { color: #9EFF00; }
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9EFF00;
+  box-shadow: 0 0 7px #9EFF00;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+/* Штрихкод в футере */
+.barcode {
+  height: 20px;
+  width: 110px;
+  background: repeating-linear-gradient(
+    90deg,
+    #cfd6e0 0px, #cfd6e0 2px,
+    transparent 2px, transparent 4px,
+    #cfd6e0 4px, #cfd6e0 5px,
+    transparent 5px, transparent 8px
+  );
+  opacity: 0.8;
+}
+.serial-code {
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  color: #9EFF00;
+  letter-spacing: 1px;
+}
+
+/* Адаптация новых блоков */
+@media (max-width: 850px) {
+  .hud-bar { grid-template-columns: repeat(2, 1fr); }
+  .dash-grid { grid-template-columns: 1fr; }
+}
 
