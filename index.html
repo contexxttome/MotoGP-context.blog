@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MotoGP-context</title>
+  <title>MotoGP-context — Rider Telemetry</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,11 +11,11 @@
 <div class="site">
 
   <div class="topbar">
-    <span>MOTOGP-CONTEXT.BLOG</span>
+    <span>SYS // MOTOGP-CONTEXT.BLOG</span>
     <div>
       <a href="#">Главная</a>
       <a href="#">Пилоты</a>
-      <a href="#">Новости</a>
+      <a href="#">Телеметрия</a>
       <a href="#">О блоге</a>
     </div>
   </div>
@@ -25,7 +25,7 @@
       <div class="logo-badge">GP</div>
       <div class="logo-text">
         <h1>MotoGP-Context</h1>
-        <span>Personal Rider Blog</span>
+        <span>Personal Rider Telemetry Blog // 2026</span>
       </div>
     </div>
   </header>
@@ -33,13 +33,24 @@
   <div class="subbar">
     <span class="finder-btn">RIDER FINDER</span>
     <div class="fake-search">
-      <input type="text" placeholder="поиск по пилоту...">
+      <input type="text" placeholder="поиск пилота или мотоцикла...">
     </div>
     <div class="subbar-links">
-      <a href="#">Все гонщики</a>
+      <a href="#">База пилотов</a>
       <a href="#">Статистика</a>
-      <a href="#">MotoGP 2026</a>
+      <a href="#">Сезон 2026</a>
     </div>
+  </div>
+
+  <div class="hazard-strip"></div>
+
+  <div class="ticker">
+    <b>/// LIVE FEED:</b> MotoGP RIDER DATABASE <span>//</span>
+    CAREER PATH &amp; SPECS <span>//</span>
+    TELEMETRY SYSTEM <b>ONLINE</b> <span>//</span>
+    TOP SPEED 356 KM/H <span>//</span>
+    LEAN ANGLE 64° <span>//</span>
+    #46 VALENTINO ROSSI
   </div>
 
   <div class="main-grid">
@@ -51,25 +62,62 @@
       <a class="gloss-btn" href="#">Характеристики</a>
       <a class="gloss-btn" href="#">Фото пилотов</a>
 
-      <div class="sidebar-group">Community</div>
-      <a class="gloss-btn" href="#">Новости / Обзоры</a>
-      <a class="gloss-btn" href="#">Ссылки</a>
+      <div class="sidebar-group">Telemetry</div>
+      <a class="gloss-btn" href="#">Данные круга</a>
+      <a class="gloss-btn" href="#">Настройки байка</a>
 
-      <div class="sidebar-group">GP Garage</div>
+      <div class="sidebar-group">Garage</div>
       <a class="gloss-btn" href="#">MotoGP Class</a>
       <a class="gloss-btn" href="#">Moto2 / Moto3</a>
+
+      <div class="side-widget">
+        <div class="sw-head"><span>ENGINE RPM</span><b>13.5K</b></div>
+        <div class="rpm-bar">
+          <i class="on-g"></i><i class="on-g"></i><i class="on-g"></i>
+          <i class="on-g"></i><i class="on-g"></i><i class="on-g"></i>
+          <i class="on-p"></i><i class="on-p"></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="side-widget">
+        <div class="sw-head"><span>SYSTEM</span><b>OK</b></div>
+        <div><span class="status-dot"></span> Связь с питом: <b>46</b></div>
+        <div>Шины: <b>SOFT 88°C</b></div>
+        <div>Топливо: <b>18.4 L</b></div>
+      </div>
     </aside>
 
     <main class="right-area">
 
+      <div class="hud-bar">
+        <div class="hud-cell">
+          <div class="hud-label">Top Speed</div>
+          <div class="hud-value">356<span class="hud-unit">KM/H</span></div>
+        </div>
+        <div class="hud-cell green">
+          <div class="hud-label">Gear</div>
+          <div class="hud-value">6<span class="hud-unit">TH</span></div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-label">Lean Angle</div>
+          <div class="hud-value">64<span class="hud-unit">°</span></div>
+        </div>
+        <div class="hud-cell green">
+          <div class="hud-label">Best Lap</div>
+          <div class="hud-value">1:29.854</div>
+        </div>
+      </div>
+
       <section class="hero">
         <div class="hero-ring"></div>
+        <div class="rider-number">#46</div>
 
         <div class="hero-content">
+          <div class="hero-tag">RIDER PROFILE // DATABASE</div>
           <h2 class="hero-title">MotoGP<br>Context</h2>
           <div class="hero-sub">Личный блог о пилотах</div>
           <p style="color:#cfd5de; margin-top:10px;">
-            Путь гонщиков в MotoGP, их достижения и стиль пилотирования.
+            Путь гонщиков в MotoGP, их достижения, телеметрия и стиль пилотирования.
           </p>
         </div>
 
@@ -78,11 +126,70 @@
         <div class="hero-now">Now Reading</div>
       </section>
 
+      <section class="dash-grid">
+
+        <div class="dash-card">
+          <div class="dash-title">// Career Stats // #46</div>
+          <h3>Valentino Rossi</h3>
+          <p>Легенда MotoGP, 9 титулов чемпиона мира, уникальный стиль и харизма.</p>
+
+          <div class="stat-row">
+            <div class="stat-head"><span>Титулы</span><b>9 / 9</b></div>
+            <div class="stat-track"><div class="stat-fill green" style="width:100%;"></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-head"><span>Победы</span><b>115</b></div>
+            <div class="stat-track"><div class="stat-fill" style="width:92%;"></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-head"><span>Подиумы</span><b>235</b></div>
+            <div class="stat-track"><div class="stat-fill green" style="width:88%;"></div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-head"><span>Поул-позиции</span><b>65</b></div>
+            <div class="stat-track"><div class="stat-fill" style="width:76%;"></div></div>
+          </div>
+        </div>
+
+        <div class="dash-card green-top">
+          <div class="dash-title">// Bike Specs // YZR-M1</div>
+          <h3>Техника</h3>
+          <ul class="spec-list">
+            <li>Двигатель <span>1000cc I4</span></li>
+            <li>Мощность <span class="p">240+ HP</span></li>
+            <li>Макс. скорость <span class="g">360 KM/H</span></li>
+            <li>Вес <span>157 KG</span></li>
+            <li>Бак <span>22 L</span></li>
+            <li>Шины <span class="g">MICHELIN</span></li>
+            <li>Электроника <span>IMU 6D</span></li>
+          </ul>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-title">// Lap Telemetry // Sector</div>
+          <h3>Круг и сектора</h3>
+          <div class="sector-box">
+            <div class="sector"><small>S1</small><strong>28.4</strong></div>
+            <div class="sector purple"><small>S2</small><strong>34.1</strong></div>
+            <div class="sector"><small>S3</small><strong>27.3</strong></div>
+          </div>
+          <ul class="spec-list">
+            <li>Темп. шин <span class="g">88°C</span></li>
+            <li>Темп. дисков <span class="p">340°C</span></li>
+            <li>Наклон <span class="g">64°</span></li>
+            <li>Разгон 0–100 <span>2.4s</span></li>
+            <li>Торможение <span class="p">1.5G</span></li>
+          </ul>
+        </div>
+
+      </section>
+
     </main>
   </div>
 
   <footer class="footer">
     <span>© 2026 MotoGP-context.blog • Личный блог болельщика</span>
+    <div class="serial-code">SYS-ID: MGP-46-2026 // BUILD 2.4</div>
     <div>
       <a href="#">Главная</a>
       <a href="#">О блоге</a>
@@ -93,7 +200,9 @@
   <div class="footer-badges">
     <span class="badge">Fan Made</span>
     <span class="badge">MotoGP Blog</span>
+    <span class="badge">Telemetry HUD</span>
     <span class="badge">No Ads</span>
+    <div class="barcode"></div>
   </div>
 
 </div>
